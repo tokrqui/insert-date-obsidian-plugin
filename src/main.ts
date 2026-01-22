@@ -19,6 +19,9 @@ export default class InsertDatePlugin extends Plugin {
 							this.formatInsert(dateStr),
 							editor.getCursor()
 						);
+
+
+						editor.setCursor({line: editor.getCursor().line + 1, ch: 0})
 						
 						new Notice(`Inserted date: ${dateStr}`, 2000);
 					})
