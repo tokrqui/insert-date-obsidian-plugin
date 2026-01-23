@@ -13,23 +13,30 @@ export default class InsertDatePlugin extends Plugin {
 					item
 					.setTitle('Insert current date')
 					.setIcon('calendar')
-					.onClick(() => {
-						const dateStr = this.getCurrentDateString();
-						editor.replaceRange(
-							this.formatInsert(dateStr),
-							editor.getCursor()
-						);
-
-
-						editor.setCursor({line: editor.getCursor().line + 1, ch: 0})
-						
-						new Notice(`Inserted date: ${dateStr}`, 2000);
-					})
+					.onClick(() => this.insert(editor))
 				);
 			})
 		);
 
+		this.addCommand({
+			id: 'insert-current-date',
+			name: 'Insert current date',
+			icon: 'calendar',
+			editorCallback: (editor: Editor)=>this.insert(editor)
+		});
+	}
 
+	insert(editor: Editor){
+		const dateStr = this.getCurrentDateString();
+		editor.replaceRange(
+		this.formatInsert(dateStr),
+			editor.getCursor()
+		);
+
+
+		editor.setCursor({line: editor.getCursor().line + 1, ch: 0})
+
+		new Notice(`Inserted date: ${dateStr}`, 2000);
 	}
 
 	getCurrentDateString(): string {
